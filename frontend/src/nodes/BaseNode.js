@@ -2,9 +2,11 @@
 import { Handle } from "reactflow";
 
 export const BaseNode = ({ title, handles = [], children, style }) => {
+  const nodeType = title ? title.toLowerCase().replace(/\s+/g, "-") : "default";
+
   return (
-    <div className="base-node" style={style}>
-      {/* Dynamically render all handles */}
+    <div className={`base-node node-${nodeType}`} style={style}>
+      {/* Node handles */}
       {handles.map((h, index) => (
         <Handle
           key={index}
@@ -12,15 +14,23 @@ export const BaseNode = ({ title, handles = [], children, style }) => {
           position={h.position}
           id={h.id}
           style={h.style}
+          className="base-node-handle"
         />
       ))}
 
-      {/* Standardized Node Header */}
+      {/* Colored node accent */}
+      <div className="base-node-accent" />
+
+      {/* Header */}
       <div className="base-node-header">
-        <span>{title}</span>
+        <div className="base-node-title">
+          <span className="base-node-icon">{title?.charAt(0)}</span>
+
+          <span>{title}</span>
+        </div>
       </div>
 
-      {/* Unique Node Content */}
+      {/* Content */}
       <div className="base-node-content">{children}</div>
     </div>
   );

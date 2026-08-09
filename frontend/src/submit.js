@@ -1,5 +1,3 @@
-// submit.js
-
 import { useStore } from "./store";
 
 export const SubmitButton = () => {
@@ -8,7 +6,7 @@ export const SubmitButton = () => {
 
   const handleSubmit = async () => {
     try {
-      const response = await fetch("http://localhost:8000/pipelines/parse", {
+      const response = await fetch("http://127.0.0.1:8000/pipelines/parse", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -20,37 +18,31 @@ export const SubmitButton = () => {
       });
 
       if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
+        throw new Error(`Server returned ${response.status}`);
       }
 
-      const result = await response.json();
+      const data = await response.json();
 
       alert(
         `Pipeline Analysis\n\n` +
-          `Number of Nodes: ${result.num_nodes}\n` +
-          `Number of Edges: ${result.num_edges}\n` +
-          `Is DAG: ${result.is_dag ? "Yes" : "No"}`,
+          `Number of Nodes: ${data.num_nodes}\n` +
+          `Number of Edges: ${data.num_edges}\n` +
+          `Is DAG: ${data.is_dag ? "Yes" : "No"}`,
       );
     } catch (error) {
-      console.error("Error submitting pipeline:", error);
+      console.error("Pipeline analysis failed:", error);
 
       alert(
-        "Failed to connect to the backend.\n\n" +
-          "Make sure the FastAPI backend is running on port 8000.",
+        "Unable to analyze pipeline.\n\n" +
+          "Make sure the backend server is running on port 8000.",
       );
     }
   };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <button type="button" onClick={handleSubmit}>
-        Submit
+    <div className="submit-container">
+      <button type="button" className="submit-button" onClick={handleSubmit}>
+        Analyze Pipeline
       </button>
     </div>
   );

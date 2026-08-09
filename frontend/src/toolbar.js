@@ -2,13 +2,7 @@ import { DraggableNode } from "./draggableNode";
 
 export const PipelineToolbar = () => {
   return (
-    <div
-      style={{
-        padding: "10px",
-        display: "flex",
-        gap: "10px",
-      }}
-    >
+    <div className="pipeline-toolbar">
       <DraggableNode type="customInput" label="Input" />
       <DraggableNode type="llm" label="LLM" />
       <DraggableNode type="customOutput" label="Output" />

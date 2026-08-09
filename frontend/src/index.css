@@ -27,12 +27,12 @@ body {
 }
 
 /* ================================
-   Toolbar
+   Node Toolbar
 ================================ */
 
 .draggable-node {
-  min-width: 90px;
-  height: 56px;
+  min-width: 92px;
+  height: 52px;
 
   display: flex;
   align-items: center;
@@ -40,31 +40,36 @@ body {
 
   padding: 0 18px;
 
+  border: 1px solid #d8dee8;
   border-radius: 10px;
-  border: 1px solid #26344d;
 
-  background: #1c2536;
-  color: #ffffff;
+  background: #ffffff;
+  color: #172033;
 
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
 
   cursor: grab;
 
   user-select: none;
 
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+
   transition:
-    background-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .draggable-node:hover {
-  background: #273650;
-
   transform: translateY(-2px);
 
-  box-shadow: 0 6px 14px rgba(28, 37, 54, 0.18);
+  background: #f8fafc;
+
+  border-color: #aeb9c8;
+
+  box-shadow: 0 7px 16px rgba(15, 23, 42, 0.09);
 }
 
 .draggable-node:active {
@@ -72,9 +77,8 @@ body {
 
   transform: translateY(0);
 
-  box-shadow: 0 3px 8px rgba(28, 37, 54, 0.18);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.07);
 }
-
 /* ================================
    React Flow Canvas
 ================================ */
@@ -214,66 +218,261 @@ code {
 ================================ */
 
 .base-node {
-  width: 220px;
+  position: relative;
+
+  width: 230px;
   min-height: 90px;
 
-  padding: 12px;
-
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
+  padding: 0 14px 14px;
 
   background: #ffffff;
 
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  border: 1px solid #d8dee8;
+  border-radius: 12px;
 
   color: #172033;
 
+  box-shadow:
+    0 3px 10px rgba(15, 23, 42, 0.07),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .base-node:hover {
-  border-color: #94a3b8;
+  transform: translateY(-2px);
 
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+  border-color: #b9c3d1;
+
+  box-shadow:
+    0 10px 25px rgba(15, 23, 42, 0.11),
+    0 2px 5px rgba(15, 23, 42, 0.05);
 }
 
-.base-node-header {
-  margin-bottom: 10px;
-  padding-bottom: 7px;
+/* ================================
+   Node Accent
+================================ */
 
-  border-bottom: 1px solid #e2e8f0;
+.base-node-accent {
+  height: 4px;
+
+  margin: 0 -14px 12px;
+
+  border-radius: 12px 12px 0 0;
+
+  background: #64748b;
+}
+
+/* ================================
+   Node Header
+================================ */
+
+.base-node-header {
+  display: flex;
+  align-items: center;
+
+  margin-bottom: 11px;
+  padding-bottom: 9px;
+
+  border-bottom: 1px solid #edf0f4;
+}
+
+.base-node-title {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: #172033;
 
   font-size: 14px;
   font-weight: 700;
-
-  color: #172033;
 }
+
+.base-node-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  border-radius: 7px;
+
+  background: #f1f5f9;
+
+  color: #475569;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+}
+
+/* ================================
+   Node Content
+================================ */
 
 .base-node-content {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+
+  gap: 9px;
 
   font-size: 13px;
 }
+
 /* ================================
-   Node Form Controls
+   Node Colors
+================================ */
+
+/* Input */
+
+.node-input .base-node-accent {
+  background: #3b82f6;
+}
+
+.node-input .base-node-icon {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* LLM */
+
+.node-llm .base-node-accent {
+  background: #8b5cf6;
+}
+
+.node-llm .base-node-icon {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+/* Output */
+
+.node-output .base-node-accent {
+  background: #22c55e;
+}
+
+.node-output .base-node-icon {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+/* Text */
+
+.node-text .base-node-accent {
+  background: #f97316;
+}
+
+.node-text .base-node-icon {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+/* Number */
+
+.node-number .base-node-accent {
+  background: #06b6d4;
+}
+
+.node-number .base-node-icon {
+  background: #ecfeff;
+  color: #0891b2;
+}
+
+/* Boolean */
+
+.node-boolean .base-node-accent {
+  background: #f59e0b;
+}
+
+.node-boolean .base-node-icon {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+/* Math */
+
+.node-math .base-node-accent {
+  background: #6366f1;
+}
+
+.node-math .base-node-icon {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+/* API */
+
+.node-api .base-node-accent {
+  background: #14b8a6;
+}
+
+.node-api .base-node-icon {
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+/* Delay */
+
+.node-delay .base-node-accent {
+  background: #ec4899;
+}
+
+.node-delay .base-node-icon {
+  background: #fdf2f8;
+  color: #db2777;
+}
+
+/* ================================
+   Node Handles
+================================ */
+
+.base-node-handle {
+  width: 10px !important;
+  height: 10px !important;
+
+  border: 2px solid #ffffff !important;
+
+  background: #64748b !important;
+
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.base-node-handle:hover {
+  transform: scale(1.3);
+
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.28);
+}
+
+/* ================================
+   Node Form Fields
 ================================ */
 
 .node-field {
   display: flex;
   flex-direction: column;
+
   gap: 5px;
 
   font-size: 12px;
 }
 
 .node-label {
-  font-size: 12px;
+  color: #64748b;
+
+  font-size: 11px;
   font-weight: 600;
-  color: #475569;
+
+  letter-spacing: 0.01em;
 }
 
 .node-input,
@@ -281,27 +480,30 @@ code {
 .node-textarea {
   width: 100%;
 
-  padding: 7px 8px;
+  padding: 8px 9px;
 
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1px solid #d8dee8;
+  border-radius: 7px;
 
-  background: #ffffff;
+  background: #f8fafc;
+
   color: #172033;
 
+  font-family: inherit;
   font-size: 12px;
 
-  box-sizing: border-box;
-
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .node-input:hover,
 .node-select:hover,
 .node-textarea:hover {
-  border-color: #94a3b8;
+  border-color: #b8c2d1;
+
+  background: #ffffff;
 }
 
 .node-input:focus,
@@ -311,7 +513,9 @@ code {
 
   border-color: #64748b;
 
-  box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.12);
+  background: #ffffff;
+
+  box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.11);
 }
 
 .node-textarea {
@@ -319,19 +523,32 @@ code {
 
   resize: none;
 
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* ================================
-   LLM Description
+   Description
 ================================ */
 
 .node-description {
-  font-size: 13px;
+  color: #64748b;
+
+  font-size: 12px;
+
   line-height: 1.5;
-  color: #475569;
 }
 
+/* ================================
+   Selected Node
+================================ */
+
+.react-flow__node.selected .base-node {
+  border-color: #64748b;
+
+  box-shadow:
+    0 0 0 2px rgba(100, 116, 139, 0.14),
+    0 10px 25px rgba(15, 23, 42, 0.12);
+}
 /* ================================
    React Flow Node Selection
 ================================ */
@@ -342,4 +559,74 @@ code {
   box-shadow:
     0 0 0 2px rgba(100, 116, 139, 0.15),
     0 6px 16px rgba(15, 23, 42, 0.12);
+}
+
+/* ================================
+   Pipeline Toolbar
+================================ */
+
+.pipeline-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 16px;
+
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #e2e8f0;
+
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+
+  position: relative;
+  z-index: 10;
+}
+/* ================================
+   Submit Area
+================================ */
+
+.submit-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 14px 0 18px;
+}
+
+.submit-button {
+  min-width: 150px;
+
+  padding: 10px 20px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #1c2536;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.15);
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.submit-button:hover {
+  background: #273650;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.2);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.15);
 }
